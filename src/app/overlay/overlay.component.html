@@ -1,0 +1,13 @@
+<canvas #canvas></canvas>
+
+<div class="break-ui" [class.visible]="showUi()">
+  <p class="msg">Step away from the event horizon</p>
+  <p class="timer">{{ countdown() }}</p>
+  <p class="hint">Hold <span class="key">Esc</span> to escape early</p>
+</div>
+
+@if (escProgress() > 0) {
+  <div class="esc-bar">
+    <div class="esc-fill" [style.width.%]="escProgress() * 100"></div>
+  </div>
+}

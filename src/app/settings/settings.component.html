@@ -1,0 +1,83 @@
+<div class="wrap">
+  <header>
+    <div class="hole-icon">
+      <div class="ring"></div>
+      <div class="core"></div>
+    </div>
+    <h1>Black Hole Break</h1>
+    <p class="tagline">When it's time to rest, nothing escapes.</p>
+  </header>
+
+  <section class="card">
+    <label class="field">
+      <span>Work session</span>
+      <span class="input-group">
+        <input
+          type="number"
+          min="1"
+          max="480"
+          [(ngModel)]="workMinutes"
+          (change)="onConfigChange()"
+          [disabled]="status() !== 'idle'"
+        />
+        <em>min</em>
+      </span>
+    </label>
+
+    <label class="field">
+      <span>Break length</span>
+      <span class="input-group">
+        <input
+          type="number"
+          min="1"
+          max="120"
+          [(ngModel)]="breakMinutes"
+          (change)="onConfigChange()"
+        />
+        <em>min</em>
+      </span>
+    </label>
+
+    <label class="field">
+      <span>Time to swallow the screen</span>
+      <span class="input-group">
+        <input
+          type="number"
+          min="5"
+          max="300"
+          [(ngModel)]="swallowSeconds"
+          (change)="onConfigChange()"
+        />
+        <em>sec</em>
+      </span>
+    </label>
+  </section>
+
+  <section class="status">
+    @if (status() === 'working') {
+      <p class="label">Event horizon reaches you in</p>
+      <p class="countdown">{{ remainingLabel() }}</p>
+    } @else if (status() === 'break') {
+      <p class="label">Break in progress</p>
+      <p class="countdown dim">···</p>
+    } @else {
+      <p class="label">The singularity is dormant</p>
+      <p class="countdown dim">—</p>
+    }
+  </section>
+
+  <section class="actions">
+    @if (status() === 'idle') {
+      <button class="primary" (click)="start()">Start protection</button>
+    } @else {
+      <button class="secondary" (click)="stop()">Stop</button>
+    }
+    <button class="ghost" (click)="summonNow()" [disabled]="status() === 'break'">
+      Summon black hole now
+    </button>
+  </section>
+
+  <footer>
+    <p>During a break, hold <kbd>Esc</kbd> for 3 seconds to escape early.</p>
+  </footer>
+</div>
